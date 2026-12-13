@@ -785,7 +785,7 @@ lemma mul_finCnt_le_of_gap {U : Set ℕ} {f : ℕ} (hf : 0 < f) (h0 : 0 ∈ U)
   classical
   intro N
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     set S := (Finset.Icc 1 N).filter (fun x => x ∈ U)
     change f * S.card ≤ N
     by_cases hne : S.Nonempty

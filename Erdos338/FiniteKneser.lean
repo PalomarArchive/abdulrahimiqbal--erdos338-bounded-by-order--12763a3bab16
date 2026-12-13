@@ -507,7 +507,7 @@ private lemma finset_add_kneser_aux :
         (A + B).card + (subgroupFinset (addStab (A + B))).card := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro G _ _ _ A B hAne hBne hn
     classical
     let K := addStab (A + B)
