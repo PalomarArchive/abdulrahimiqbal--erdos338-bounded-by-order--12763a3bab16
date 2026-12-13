@@ -15,8 +15,11 @@ We also state and prove:
   747–756): for every $h \ge 2$, there exists $K_0(h)$ depending only on $h$ such that for every
   asymptotic basis $A$ of order at most $h$, the exact $K_0(h)$-fold restricted sumset has
   bounded gaps.
-- **Explicit lower-bound records** $f(3) \ge 7$ and $f(4) \ge 16$, witnessed by asymptotic bases
-  of exact order $3$ (restricted order $7$) and exact order $4$ (restricted order $16$).
+- **Explicit lower bounds** $f(3) \ge 7$ and $f(4) \ge 16$, witnessed by asymptotic bases
+  of exact order $3$ (restricted order $7$) and exact order $4$ (restricted order $16$),
+  improving upon the Hegyvári–Hennecart–Plagne [HHP07] bound $2^{h-2} + h - 1$ ($4$ at $h=3$,
+  $7$ at $h=4$) and Patrick White's working report (`erdosproblemaday.com/report/338`, July 2026;
+  $6$ at $h=3$). Broader literature-wide priority beyond these cited benchmarks is not claimed.
 
 The definitions `Erdos338.HasOrder`, `Erdos338.HasRestrictedOrder`, `Erdos338.basisOrder`, and
 `Erdos338.restrictedOrder`, as well as the statement of
@@ -90,7 +93,7 @@ theorem hhp_2007_conjecture_1 :
 /--
 **Explicit Lower Bound $f(3) \ge 7$.**
 There exists an asymptotic additive basis $A \subseteq \mathbb{N}$ of exact order $3$ and exact
-restricted order $7$ (improving the previous lower bound $6$).
+restricted order $7$ (improving upon the HHP [HHP07] bound $4$ and White's July 2026 bound $6$).
 -/
 theorem lower_bound_f3 : ∃ A : Set ℕ, basisOrder A = 3 ∧ restrictedOrder A = 7 := by
   sorry
@@ -98,7 +101,7 @@ theorem lower_bound_f3 : ∃ A : Set ℕ, basisOrder A = 3 ∧ restrictedOrder A
 /--
 **Explicit Lower Bound $f(4) \ge 16$.**
 There exists an asymptotic additive basis $A \subseteq \mathbb{N}$ of exact order $4$ and exact
-restricted order $16$ (improving the previous lower bound $9$).
+restricted order $16$ (improving upon the HHP [HHP07] bound $7$).
 -/
 theorem lower_bound_f4 : ∃ A : Set ℕ, basisOrder A = 4 ∧ restrictedOrder A = 16 := by
   sorry

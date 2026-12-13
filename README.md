@@ -1,6 +1,6 @@
 # Erdős Problem #338 (`bounded_by_order`) — Lean 4 + Mathlib Formalization
 
-Complete, self-contained **Lean 4 + Mathlib** proof of the boundedness question of Erdős and Graham on restricted order of additive bases ([`erdosproblems.com/338`](https://www.erdosproblems.com/338); `Erdos338.erdos_338.variants.bounded_by_order` in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/338.lean)), together with Conjecture 1 of Hegyvári, Hennecart, and Plagne (2007) and improved explicit lower bounds $f(3) \ge 7$ and $f(4) \ge 16$.
+Complete, self-contained **Lean 4 + Mathlib** proof of the boundedness question of Erdős and Graham on restricted order of additive bases ([`erdosproblems.com/338`](https://www.erdosproblems.com/338); `Erdos338.erdos_338.variants.bounded_by_order` in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/338.lean)), together with Conjecture 1 of Hegyvári, Hennecart, and Plagne (2007) and explicit lower bounds $f(3) \ge 7$ and $f(4) \ge 16$ (improving upon the Hegyvári–Hennecart–Plagne 2007 bounds $4$ and $7$ and Patrick White's July 2026 working report bound $6$ at $h=3$; broader literature-wide priority beyond these cited benchmarks is not claimed).
 
 ## Compared Theorems (`Challenge.lean` / `Solution.lean`)
 
@@ -18,7 +18,7 @@ Building on the local-to-global framework of Chen, Yang, and Zhao (`arXiv:2611.3
 - `Erdos338/SupportPeeling.lean`: Elementary six-line Support-Peeling Inequality $|S_h(A) \cap [0, N]| \le 2^h |R_h(A) \cap [0, N]|$, giving $\underline{d}(R_h(A)) \ge 2^{-h}$ uniformly in $A$ (and a quantitative proof of Erdős #339 for $R_h(A)$), plus the lifted finite-group density bound in $\mathbb{Z}/M\mathbb{Z}$.
 - `Erdos338/FiniteKneser.lean`: Self-contained formalization of Kneser's Addition Theorem for finite abelian groups (following DeVos, `arXiv:1303.3539`) and its $s$-fold sumset corollary.
 - `Erdos338/UniformLocal.lean`: Finite-group disjoint-pairs counting, minimal coset representatives, and Uniform Finite-Group Completeness with an explicit pure-$\mathbb{N}$ bound $H(h)$ depending only on $h$.
-- `Erdos338/InfiniteKneser.lean`: Self-contained formalization of Kneser's 1953 Addition Theorem in $\mathbb{N}$ (*Math. Z.* 58, 459–484) in the super-unit joint density regime, yielding an infinite arithmetic progression in `listSumset Xs`.
+- `Erdos338/InfiniteKneser.lean`: Self-contained formalization of the super-unit joint-density specialization of Kneser's 1953 Addition Theorem in $\mathbb{N}$ (*Math. Z.* 58, 459–484), assuming $3 N \le \sum_{X \in \mathrm{Xs}} |X \cap [0, N]|$ for all sufficiently large $N$ and proving that `listSumset Xs` contains an infinite arithmetic progression (`Erdos338.kneser_infinite_ap`).
 - `Erdos338/MainCore.lean` & `Erdos338/Main.lean`: Uniform arithmetic progression avoiding arbitrary $b$-element subsets (Lemma 5) and final assembly of `bounded_by_order` and `hhp_2007_conjecture_1`.
 - `Erdos338/Records.lean`: Exact proofs for $A_3 = \{3, 10\} \cup \{12q, 12q+1 : q \ge 1\}$ and $A_4 = \{3, 10, 28\} \cup \{30q, 30q+1 : q \ge 1\}$.
 

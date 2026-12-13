@@ -15,9 +15,14 @@ project:
     Kneser's addition theorem and minimal coset representatives. The same uniform framework
     immediately resolves Conjecture 1 of Hegyvári, Hennecart, and Plagne (Combin. Probab.
     Comput. 16 (2007), 747-756), proving k(h) < infty for all h >= 2. We also verify two
-    explicit deletion-robust periodic bases establishing new lower bounds f(3) >= 7 and
-    f(4) >= 16. Both finite Kneser's theorem (via DeVos, arXiv:1303.3539) and Kneser's 1953
-    infinite addition theorem in N are formalized from scratch with zero sorry.
+    explicit eventually periodic bases establishing lower bounds f(3) >= 7 and f(4) >= 16,
+    improving upon the Hegyvári-Hennecart-Plagne (2007) bound 2^{h-2} + h - 1 (4 at h=3, 7 at
+    h=4) and Patrick White's July 2026 working report (6 at h=3); broader literature-wide
+    priority for these specific lower bounds beyond those cited benchmarks is not claimed.
+    Internally, finite Kneser's theorem (via DeVos, arXiv:1303.3539) and the super-unit
+    joint-density specialization of Kneser's 1953 addition theorem in N yielding an infinite
+    arithmetic progression (Erdos338.kneser_infinite_ap, assuming 3*N <= sum |X_i cap [0, N]|)
+    are formalized from scratch with zero sorry.
   authors:
     - "Rahim Iqbal"
   license: "Apache-2.0"
@@ -37,8 +42,10 @@ sources:
     relationship: "formalizes"
     note: >-
       Formalizes Theorems 1, 2, and 3 (erdos_338.variants.bounded_by_order,
-      hhp_2007_conjecture_1, lower_bound_f3, and lower_bound_f4), together with Lemmas 1-5 and
-      self-contained formalizations of finite and infinite Kneser addition theorems.
+      hhp_2007_conjecture_1, lower_bound_f3, and lower_bound_f4), together with Lemmas 1-5,
+      self-contained finite Kneser's theorem (DeVos), and the super-unit joint-density
+      specialization of Kneser's 1953 addition theorem in N yielding an infinite arithmetic
+      progression (Erdos338.kneser_infinite_ap).
     license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "On a problem of Erdős and Graham related to restricted order"
@@ -94,6 +101,18 @@ sources:
       Conjecture 1 for all h >= 2.
     license: "unknown"
     author_endorsement: "not-contacted"
+  - title: "Erdős Problem #338: Restricted order of a basis — working report"
+    authors:
+      - "Patrick White"
+    type: "web page"
+    location: "https://erdosproblemaday.com/report/338 (28 July 2026)"
+    relationship: "background"
+    note: >-
+      Constructs an explicit order-3 basis with restricted order 6 (modulus 10), improving the
+      HHP (2007) bound of 4 at h = 3. Cited as a benchmark comparison for our explicit order-3
+      basis A_3 (modulus 12, restricted order 7).
+    license: "unknown"
+    author_endorsement: "not-contacted"
   - title: "Erdős Problem 338"
     type: "web page"
     location: "https://www.erdosproblems.com/338"
@@ -118,11 +137,16 @@ related_formalizations:
 status:
   scope: >-
     Fully proved and formalized: (1) erdos_338.variants.bounded_by_order for all h in N;
-    (2) HHP (2007) Conjecture 1 (hhp_2007_conjecture_1) for all h >= 2; (3) explicit lower
-    bounds f(3) >= 7 (lower_bound_f3) and f(4) >= 16 (lower_bound_f4); (4) Support-Peeling
-    Inequality and uniform lower density 2^{-h}; (5) self-contained finite Kneser and Kneser
-    1953 infinite addition theorem in N. Not addressed: erdos_338.variants.eq_order (necessary
-    and sufficient conditions for restricted order to equal ordinary order).
+    (2) HHP (2007) Conjecture 1 (hhp_2007_conjecture_1) for all h >= 2; (3) explicit bases
+    establishing f(3) >= 7 (lower_bound_f3) and f(4) >= 16 (lower_bound_f4), improving the
+    cited HHP (2007) bounds (4 at h=3, 7 at h=4) and White (2026) bound (6 at h=3), with
+    broader literature-wide priority beyond those cited benchmarks not claimed; (4) the
+    Support-Peeling Inequality and uniform lower density 2^{-h}; (5) self-contained finite
+    Kneser's theorem (DeVos) and the super-unit joint-density specialization of Kneser's 1953
+    addition theorem in N yielding an infinite arithmetic progression
+    (Erdos338.kneser_infinite_ap, assuming 3*N <= sum |X_i cap [0, N]|, not the full
+    general-density statement of Kneser 1953). Not addressed: erdos_338.variants.eq_order
+    (necessary and sufficient conditions for restricted order to equal ordinary order).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
